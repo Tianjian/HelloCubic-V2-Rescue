@@ -5,10 +5,10 @@
  * firmware reverse-engineering notes (analysis/HelloCubic-V2-外设引脚-逆向结果.md):
  *   SCLK=21, MISO=13, MOSI=22, DC=19, RST=23, CS unused, BL=25.
  *
- * The cube contains a reflector assembly: the LCD content is intentionally
- * upside down when viewed directly.  Do NOT apply a software 180-degree
- * rotation; the reflected image is what the user sees.  MADCTL is left at
- * plain RGB (0x00).
+ * The reflector assembly requires one more 180-degree rotation relative to
+ * the v1.5.1 output.  This build applies a software horizontal flip (which is
+ * equivalent to rotating the current image by 180 degrees); MADCTL stays RGB
+ * (0x00).  Do not add another transform on top.
  * All drawing is kept after WiFi/Web startup so a display problem cannot
  * prevent the rescue AP/HTTP service from being brought up.
  */
@@ -94,15 +94,14 @@ static void tftFillScreen(uint16_t color) {
   }
 }
 
-static const bool SW_ROTATE_180 = false; // reflector assembly expects the LCD image upside down
+static const bool SW_FLIP_HORIZONTAL = true; // v1.5.2: rotate 180 degrees from the v1.5.1 output
 
 static void tftFillRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color) {
   if (x >= 240 || y >= 240 || w == 0 || h == 0) return;
   if (x + w > 240) w = 240 - x;
   if (y + h > 240) h = 240 - y;
-  if (SW_ROTATE_180) {
+  if (SW_FLIP_HORIZONTAL) {
     x = 240 - (x + w);
-    y = 240 - (y + h);
   }
   tftSetWindow(x, y, x + w - 1, y + h - 1);
   uint32_t n = (uint32_t)w * h;
@@ -114,15 +113,14 @@ static void tftDrawChar(uint16_t x, uint16_t y, char c, uint16_t fg, uint16_t bg
   const uint16_t w = 5 * scale;
   const uint16_t h = 7 * scale;
   if (x + w > 240 || y + h > 240) return;
-  if (SW_ROTATE_180) {
+  if (SW_FLIP_HORIZONTAL) {
     x = 240 - (x + w);
-    y = 240 - (y + h);
   }
   tftSetWindow(x, y, x + w - 1, y + h - 1);
   const uint8_t *g = &FONT5X7_ASCII[(uint8_t)(c - 0x20) * 5];
-  if (SW_ROTATE_180) {
-    for (int row = 6; row >= 0; row--) {
-      for (int sy = (int)scale - 1; sy >= 0; sy--) {
+  if (SW_FLIP_HORIZONTAL) {
+    for (int row = 0; row < 7; row++) {
+      for (int sy = 0; sy < (int)scale; sy++) {
         for (int col = 4; col >= 0; col--) {
           uint8_t bits = pgm_read_byte(g + col);
           uint16_t color = (bits & (1 << row)) ? fg : bg;

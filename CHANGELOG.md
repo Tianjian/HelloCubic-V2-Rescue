@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.5.2 - 2026-12-23
+
+- Apply the hardware-confirmed reflector orientation: 180 degrees clockwise
+  from v1.5.1, which fixes the remaining left/right axis.
+- Drawing primitives use a horizontal flip to compensate the panel's native
+  180-degree orientation; no additional 180-degree rotation is applied.
+- Confirmed by the owner on the physical device.
+
+## v1.5.1 - 2026-12-23
+
+- Keep the reflector's top/bottom inversion but fix the left/right axis:
+  software vertical flip only; no 180-degree rotation.
+- Corrects the left/right reversal introduced by the v1.5.0 plain 180-degree
+  panel orientation.
+
 ## v1.5.0 - 2026-12-23
 
 - Removed the software 180-degree display rotation.  The reflector assembly

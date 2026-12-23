@@ -6,7 +6,7 @@
 // ---------------------------------------------------------------------------
 
 #define FW_NAME            "HelloCubic-V2-RESCUE"
-#define FW_VERSION         "1.5.0"
+#define FW_VERSION         "1.5.2"
 
 // Wi-Fi AP (WPA2; password must be 8..63 characters)
 #define AP_SSID            "HelloCubic-RESCUE"

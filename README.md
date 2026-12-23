@@ -36,15 +36,15 @@ their owners.
 
 ## Status display
 
-| Direct LCD | Rotated preview of the reflector view |
+| Direct LCD (orientation preview) | Rotated preview of the reflector view |
 | --- | --- |
 | ![Direct LCD](docs/assets/screen-direct.jpg) | ![Upright preview](docs/assets/screen-upright-preview.jpg) |
 
-**The LCD image is intentionally upside down.**  The cube has a reflector
-assembly; the direct-view LCD must be inverted, and the reflected image is
-what the user sees.  Do **not** add a software 180-degree rotation.  The
-right image is only a 180-degree rotated preview of the left photo for
-documentation.
+**The LCD image is intentionally upside down, but left/right is not mirrored.**
+The cube has a reflector assembly; the direct-view LCD must be flipped
+top-to-bottom only, and the reflected image is what the user sees.  Do
+**not** add a software 180-degree rotation.  The screenshots are orientation
+previews; **v1.5.2** is the hardware-confirmed layout.
 
 What is shown: firmware/version, AP state, SSID, IP, Web URL, flash size,
 running slot, other slot, heap and uptime.
@@ -149,8 +149,10 @@ page.
 | `http://192.168.4.1:81/flash.bin?token=...` | GET | Full flash dump (optional aligned `start`/`len`) |
 
 `/api/display?rotation=` is retained as metadata; on this hardware the
-display direction is fixed by the reflector and no software rotation is
-applied.  `brightness` is real: `0` is dark, `200`/`255` are bright.
+display direction is fixed by the reflector.  The final v1.5.2 layout is
+top/bottom inverted with left/right normal; it is the hardware-confirmed
+orientation, with no additional 180-degree rotation.  `brightness` is real:
+`0` is dark, `200`/`255` are bright.
 
 ## Safety and recovery
 

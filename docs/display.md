@@ -17,15 +17,17 @@ blocks the rescue network.
 
 ## Orientation and the reflector
 
-The cube has a **reflector assembly**.  The LCD image itself is intentionally
-upside down; the reflector presents it to the user.  This project therefore
-must **not** add a software 180-degree rotation.  See the two photos in
-`assets/`: the direct image has the title at the bottom.
+The cube has a **reflector assembly**.  The final direct-view LCD image is
+intentionally upside down, with **left/right unchanged**; this is the
+hardware-confirmed v1.5.2 orientation.  Do **not** add another 180-degree
+rotation on top of it.  See the two previews in `assets/`.
 
-The firmware leaves the ST7789 `MADCTL` register at `0x00` (RGB) and
-`SW_ROTATE_180` is `false`.  On the tested panel, changing the ST7789 MX/MY
-bits did not produce the expected rotation, so orientation is intentionally
-not changed by `MADCTL` either.  The `/api/display?rotation=` parameter is
+The firmware leaves the ST7789 `MADCTL` register at `0x00` (RGB).  The panel
+has a native 180-degree orientation, so the drawing primitives apply a
+**horizontal flip** (`SW_FLIP_HORIZONTAL = true`) to cancel that axis and
+produce the required top/bottom-only inversion.  Changing the ST7789 MX/MY
+bits did not produce the expected rotation on the tested panel, so the
+compensation is done in software.  The `/api/display?rotation=` parameter is
 retained only as status/metadata; it does not apply a second transform.
 
 ## SPI and initialization
