@@ -11,6 +11,27 @@ recovery.  It can back up the whole flash, report the OTA slots, accept
 app-only OTA, switch between valid app slots, and show the important state on
 the cube's screen.
 
+## Motivation
+
+GeekMagic does not publish the source code for this device.  Without it, the
+device's functions, repair options and further development are tied to the
+vendor's binary.  This project was therefore created without official source:
+the circuitry and the original open-source
+[HoloCubic](https://github.com/peng-zhihui/HoloCubic) hardware project were
+analyzed with DeepSeek Harness, and the firmware was built on the open-source
+ESP32/Arduino framework.
+
+The goal is to give owners a rescue path, expose the information the hardware
+already supports, and provide a clean base for further community development
+— so the device's functionality is not locked to the vendor's firmware.  The
+same open building blocks (ESP-IDF/Arduino, PlatformIO, ST7789 and the
+HoloCubic ecosystem) make it possible to keep improving this hardware instead
+of treating it as a closed appliance.
+
+This is an independent, unofficial project.  It is not affiliated with or
+endorsed by GeekMagic; HelloCubic and GeekMagic names remain the property of
+their owners.
+
 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
 ## Status display

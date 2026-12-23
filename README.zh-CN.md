@@ -9,6 +9,22 @@
 屏幕出问题也不会阻断救援。它支持整片 Flash 备份、槽位状态查询、app-only OTA、
 有效槽位切换，以及在立方体屏幕上显示关键状态。
 
+## 动机
+
+GeekMagic 没有提供这个设备的源码。没有源码，设备的功能、维修和二次开发就都
+只能依赖厂商的二进制。本项目是在没有官方源码的情况下，通过 DeepSeek Harness
+对电路和原始开源硬件项目
+[HoloCubic](https://github.com/peng-zhihui/HoloCubic) 进行分析，并借助开源的
+ESP32/Arduino 框架做出来的。
+
+目标是把设备的使用权、可维护性和可扩展性还给用户：提供救援和备份通道，把
+屏幕等已有硬件能力接出来，并给社区一个可以继续迭代的基础，避免功能被
+GeekMagic 厂商固件锁死。大家可以在 ESP-IDF/Arduino、PlatformIO、ST7789 和
+HoloCubic 生态的基础上继续二次开发，而不是把这块硬件当成一个封闭电器。
+
+本项目是独立的非官方项目，与 GeekMagic 没有隶属或背书关系；HelloCubic 和
+GeekMagic 的名称归其权利人所有。
+
 英文说明：[README.md](README.md)
 
 ## 屏幕效果
