@@ -1,5 +1,7 @@
 # HelloCubic V2 Rescue
 
+[![PlatformIO build](https://github.com/Tianjian/HelloCubic-V2-Rescue/actions/workflows/build.yml/badge.svg)](https://github.com/Tianjian/HelloCubic-V2-Rescue/actions/workflows/build.yml)
+
 基于 **GeekMagic HelloCubic V2**（ESP32、16 MiB Flash、240x240 ST7789）的开源
 自救、OTA 与状态显示固件。
 
