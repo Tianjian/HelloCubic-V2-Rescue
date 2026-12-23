@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+src/config.h
+*.bin
+*.elf
+*.map
+*.local.h
+.DS_Store
